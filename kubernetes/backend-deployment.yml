@@ -5,7 +5,7 @@ metadata:
   name: backend
   namespace: shoplist
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: backend                  # התווית שלפיה ה-Deployment מזהה את ה-pods שלו
@@ -20,22 +20,25 @@ spec:
           imagePullPolicy: Never    # לא להוריד מהרשת, ה-image כבר במחשב
           env:
             - name: DB_HOST
-              value: postgres       # שם ה-Service של Postgres
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: DB_HOST
             - name: DB_NAME
               valueFrom:
                 secretKeyRef:
                   name: postgres-secret
-                  key: POSTGRES_DB        # המפתח שמחזיק את שם המסד
+                  key: POSTGRES_DB
             - name: DB_USER
               valueFrom:
                 secretKeyRef:
                   name: postgres-secret
-                  key: POSTGRES_USER      # המפתח שמחזיק את המשתמש
+                  key: POSTGRES_USER
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: postgres-secret
-                  key: POSTGRES_PASSWORD  # המפתח שמחזיק את הסיסמה
+                  key: POSTGRES_PASSWORD
           ports:
             - containerPort: 5000   # הפורט של Flask
           readinessProbe:
