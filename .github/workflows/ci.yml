@@ -4,12 +4,14 @@
 #   1. test   - syntax checks and helm lint
 #   2. build  - three images in parallel (matrix), pushed to ghcr.io
 #               with two tags: the short commit id, and latest
+# Run by hand: Actions tab -> ShopList CI -> Run workflow
 
 name: ShopList CI
 
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read      # read the code
@@ -67,3 +69,6 @@ jobs:
           IMAGE="ghcr.io/$OWNER/shoplist-${{ matrix.service }}"
           docker push "$IMAGE:$TAG"
           docker push "$IMAGE:latest"
+
+      - name: Summary
+        run: echo "Pushed ghcr.io/$OWNER/shoplist-${{ matrix.service }}:$TAG" >> "$GITHUB_STEP_SUMMARY"
