@@ -1,0 +1,19 @@
+# values-registry.yaml - images from GitHub Container Registry (built by the CI pipeline)
+# OWNER = mby6727132-lab (GitHub user name, in lowercase).
+
+imagePullPolicy: IfNotPresent   # a commit id never changes, so a local copy is safe
+
+backend:
+  image:
+    repository: ghcr.io/mby6727132-lab/shoplist-backend
+    tag: latest                 # only a fallback. Pass the commit id with --set
+
+stats:
+  image:
+    repository: ghcr.io/mby6727132-lab/shoplist-stats
+    tag: latest
+
+frontend:
+  image:
+    repository: ghcr.io/mby6727132-lab/shoplist-frontend
+    tag: latest
